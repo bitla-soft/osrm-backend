@@ -139,9 +139,11 @@ include(GNUInstallDirs)
 
 include_directories(BEFORE ${CMAKE_CURRENT_BINARY_DIR}/include/)
 include_directories(BEFORE ${CMAKE_CURRENT_SOURCE_DIR}/include/)
-include_directories(SYSTEM ${CMAKE_CURRENT_SOURCE_DIR}/generated/include/)
-include_directories(SYSTEM ${CMAKE_CURRENT_SOURCE_DIR}/third_party/sol2/include)
+include_directories(SYSTEM ${CMAKE_CURRENT_SOURCE_DIR}/third_party/sol2-3.3.0/include)
 
+# Suppress array-bounds, maybe-uninitialized, and uninitialized warnings for third-party/Boost
+add_compile_options("-Wno-array-bounds" "-Wno-maybe-uninitialized" "-Wno-uninitialized")
+include_directories(SYSTEM ${CMAKE_CURRENT_SOURCE_DIR}/third_party/variant/include)
 set(BOOST_COMPONENTS date_time iostreams program_options thread unit_test_framework)
 
 configure_file(

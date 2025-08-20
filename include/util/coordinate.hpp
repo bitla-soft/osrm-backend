@@ -30,6 +30,8 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include "util/alias.hpp"
 
+
+#include <cstdint>
 #include <boost/numeric/conversion/cast.hpp>
 
 #include <cstdint>
@@ -37,6 +39,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 namespace osrm
 {
+
 
 constexpr const double COORDINATE_PRECISION = 1e6;
 
@@ -246,13 +249,13 @@ struct FloatCoordinate
     {
     }
 
-    FloatCoordinate(const Coordinate other)
+    FloatCoordinate(const Coordinate& other)
         : FloatCoordinate(toFloating(other.lon), toFloating(other.lat))
     {
     }
 
     FloatCoordinate(const FixedLongitude lon_, const FixedLatitude lat_)
-        : FloatCoordinate(toFloating(lon_), toFloating(lat_))
+        : FloatCoordinate(FloatLongitude(toFloating(lon_)), FloatLatitude(toFloating(lat_)))
     {
     }
 

@@ -4,6 +4,7 @@
 #include "util/exception_utils.hpp"
 #include "util/log.hpp"
 #include "util/timing_util.hpp"
+#include "util/coordinate.hpp"
 #include "util/typedefs.hpp"
 
 #include <cmath>

@@ -1,5 +1,6 @@
 #ifndef OSRM_UTIL_QUERY_HEAP_HPP
-#define OSRM_UTIL_QUERY_HEAP_HPP
+
+#include <cstdint>
 
 #include <boost/assert.hpp>
 #include <boost/heap/d_ary_heap.hpp>
